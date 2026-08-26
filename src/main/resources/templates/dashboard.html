@@ -1,0 +1,42 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <title>Email Task Dashboard</title>
+    <style>
+        body { font-family: sans-serif; margin: 2rem; }
+        table { border-collapse: collapse; width: 100%; }
+        th, td { border: 1px solid #ccc; padding: 0.5rem; text-align: left; }
+        th { background-color: #f2f2f2; }
+        .unread { font-weight: bold; }
+    </style>
+</head>
+<body>
+
+<h1>Email Task Dashboard</h1>
+
+<table>
+    <thead>
+    <tr>
+        <th>Subject</th>
+        <th>Sender</th>
+        <th>Category</th>
+        <th>Received At</th>
+        <th>Status</th>
+        <th>Assigned To</th>
+    </tr>
+    </thead>
+    <tbody>
+    <tr th:each="task : ${tasks}" th:class="${task.read} ? '' : 'unread'">
+        <td th:text="${task.subject}">Subject</td>
+        <td th:text="${task.sender}">Sender</td>
+        <td th:text="${task.category}">Category</td>
+        <td th:text="${task.receivedAt}">Received At</td>
+        <td th:text="${task.status}">Status</td>
+        <td th:text="${task.assignedTo}">Assigned To</td>
+    </tr>
+    </tbody>
+</table>
+
+</body>
+</html>
